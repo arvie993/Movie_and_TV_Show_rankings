@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block title %}My Top Movies{% endblock %}
+
+{% block content %}
+<div class="container">
+  <!-- Artistic Header -->
+  <div class="section-header">
+    <div class="header-art">
+      <img src="https://img.icons8.com/doodle/96/movie-projector.png" alt="" class="art-icon art-icon-1">
+      <img src="https://img.icons8.com/doodle/64/popcorn.png" alt="" class="art-icon art-icon-2">
+      <img src="https://img.icons8.com/doodle/48/clapperboard.png" alt="" class="art-icon art-icon-3">
+    </div>
+    <h1 class="heading">Featured Films</h1>
+    <p class="description">These are my all-time favorite movies.</p>
+    <div class="movie-count-badge">
+      <span>🎬 {{ movies|length }} Movies</span>
+    </div>
+  </div>
+  
+  <div class="cards-grid">
+    {% for movie in movies %}
+    <div class="card">
+      <div class="front" style="background-image: url('{{ movie.img_url }}');">
+          <p class="large">{{ movie.ranking }}</p>
+      </div>
+      <div class="back">
+        <div>
+          <div class="title">{{ movie.title }} <span class="release_date">({{ movie.year }})</span></div>
+          <div class="rating">
+              <label>{{ movie.rating }}</label>
+            <i class="fas fa-star star"></i>
+          </div>
+            <p class="review">"{{ movie.review }}"</p>
+          <p class="overview">
+              {{ movie.description }}
+          </p>
+
+          <a href="{{ url_for('edit', id=movie.id) }}" class="button">Update</a>
+          <a href="{{ url_for('delete', id=movie.id) }}" class="button delete-button">Delete</a>
+
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+<div class="container text-center add">
+<a href="{{ url_for('add') }}" class="button">Add Movie</a>
+</div>
+
+{% endblock %}
